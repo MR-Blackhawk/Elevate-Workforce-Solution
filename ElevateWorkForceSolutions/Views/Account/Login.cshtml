@@ -1,0 +1,61 @@
+﻿@model ElevateWorkForceSolutions.Models.Login
+@{
+    ViewData["Title"] = "Login";
+}
+
+<!-- Show validation errors -->
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <p>@error.ErrorMessage</p>
+        }
+    </div>
+}
+
+<link rel="stylesheet" href="~/css/Account.css" asp-append-version="true" />
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <h1>JobPortal</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="@Url.Action("Index", "Home")" class="active">Home</a></li>
+                <li><a href="@Url.Action("About", "Home")">About Us</a></li>
+                <li><a href="@Url.Action("Contact", "Home")">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="@Url.Action("Login", "Account")" class="btn btn-outline">Login</a>
+            <a href="@Url.Action("Register", "Account")" class="btn btn-primary">Register</a>
+        </div>
+    </div>
+</header>
+<div class="auth-container">
+    <div class="auth-box">
+        <h2 class="text-center">Login to Your Account</h2>
+        <form method="post" asp-action="Login" asp-controller="Account">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" name="Email" required placeholder="Enter your email" asp-for="Email">
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" class="form-control" name="Password" required placeholder="Enter your password">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+            <div class="text-danger">
+                @Html.ValidationSummary(true)
+            </div>
+            <p class="text-center mt-3">
+                Don't have an account? <a href="@Url.Action("Register", "Account")">Register here</a>
+            </p>
+        </form>
+    </div>
+</div>

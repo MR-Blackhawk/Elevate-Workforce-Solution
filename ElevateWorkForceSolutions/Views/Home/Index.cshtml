@@ -1,0 +1,185 @@
+﻿@{
+    ViewData["Title"] = "Home - Job Portal";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/home.css" />
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>JobPortal</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a class="active" asp-controller="home" asp-action="Index">Home</a></li>
+                    <li><a asp-controller="home" asp-action="About">About Us</a></li>
+                    <li><a asp-controller="home" asp-action="Contact">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="@Url.Action("Login", "Account")" class="btn btn-outline">Login</a>
+                <a href="@Url.Action("Register", "Account")" class="btn btn-primary">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Find Your Dream Job Today</h2>
+                <p>Discover thousands of job opportunities with the best companies</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-categories">
+        <div class="container">
+            <h3>Browse Jobs by Category</h3>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h4>Information Technology</h4>
+                    <p>1,240 open positions</p>
+                    <a href="@Url.Action("Category", "Jobs", new { id = "it" })" class="category-link">Browse Jobs</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4>Business & Finance</h4>
+                    <p>840 open positions</p>
+                    <a href="@Url.Action("Category", "Jobs", new { id = "finance" })" class="category-link">Browse Jobs</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h4>Healthcare & Science</h4>
+                    <p>950 open positions</p>
+                    <a href="@Url.Action("Category", "Jobs", new { id = "healthcare" })" class="category-link">Browse Jobs</a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <h4>Marketing & Sales</h4>
+                    <p>670 open positions</p>
+                    <a href="@Url.Action("Category", "Jobs", new { id = "marketing" })" class="category-link">Browse Jobs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-jobs">
+        <div class="container">
+            <div class="section-header">
+                <h3>Featured Jobs</h3>
+                <a href="@Url.Action("Jobs", "Home")" class="view-all">View All Jobs</a>
+            </div>
+
+            <div class="job-listings">
+                @*@foreach (var job in Model.FeaturedJobs)
+                {*@
+                    <div class="job-card">
+                        <div class="job-header">
+                            <div class="company-logo">
+                                <img src="CompanyLogo" alt="CompanyName" />
+                            </div>
+                            <div class="job-info">
+                                <h4>Title</h4>
+                                <p class="company-name">CompanyName</p>
+                                <p class="job-location"><i class="fa-solid fa-location-dot"></i> Location</p>
+                            </div>
+                        </div>
+                        <div class="job-tags">
+                            <span class="job-type JobType.ToLower()">JobType</span>
+                            <span class="job-category">Category</span>
+                        </div>
+                        <p class="job-description">ShortDescription</p>
+                        <div class="job-footer">
+                            <span class="job-salary"><i class="fa-solid fa-money-bill"></i> Salary</span>
+                            @*<a href="@Url.Action("Details", "Jobs", new { id = Id })" class="btn btn-outline-secondary">View Details</a>*@
+                        </div>
+                    </div>
+                @*}*@
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h3>Are you an employer?</h3>
+                <p>Find the perfect candidate for your company</p>
+                <a href="@Url.Action("PostJob", "Employer")" class="btn btn-primary btn-lg">Post a Job</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>JobPortal</h4>
+                    <p>Finding the right talent and opportunities since 2023.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>For Job Seekers</h4>
+                    <ul>
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Career Resources</a></li>
+                        <li><a href="#">Resume Tips</a></li>
+                        <li><a href="#">Job Alerts</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>For Employers</h4>
+                    <ul>
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Talent Search</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Recruitment Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@jobportal.com</p>
+                    <p>Phone: (123) 456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; @DateTime.Now.Year JobPortal. All rights reserved.</p>
+                <ul class="footer-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookies Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+cat <<EOF > .gitignore
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+appsettings.Development.json
+EOFbin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+appsettings.Development.json
+

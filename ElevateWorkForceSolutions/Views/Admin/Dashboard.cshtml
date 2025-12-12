@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<link rel="stylesheet" href="~/css/ADashboard.css" asp-append-version="true" />
+
+<div class="dashboard-container">
+    <div class="container">
+        <h2 class="dashboard-title text-center">Welcome to the Admin Dashboard</h2>
+        <p class="text-center">Manage users, job postings, and oversee platform activity.</p>
+
+        <div class="row">
+            <!-- Manage Job Listings -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h5>Manage Jobs</h5>
+                    <p>Review, approve, or remove job listings.</p>
+                    <a href="@Url.Action("JobList", "Admin")" class="btn btn-primary">Manage Jobs</a>
+                </div>
+            </div>
+
+            <!-- Manage Companies -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h5>Manage Companies</h5>
+                    <p>View and manage company profiles.</p>
+                    <a href="@Url.Action("CompanyList", "Admin")" class="btn btn-success">Manage Companies</a>
+                </div>
+            </div>
+
+            <!-- Manage Job Seekers -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5>Manage Job Seekers</h5>
+                    <p>View and manage job seeker profiles.</p>
+                    <a href="@Url.Action("JobSeekerList", "Admin")" class="btn btn-warning">Manage Users</a>
+                </div>
+            </div>
+
+            <!-- View Reports -->
+            <div class="col-md-4 mt-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h5>Reports & Analytics</h5>
+                    <p>View platform statistics and reports.</p>
+                    <a href="@Url.Action("Reports", "Admin")" class="btn btn-info">View Reports</a>
+                </div>
+            </div>
+
+            <!-- Admin Profile -->
+            <div class="col-md-4 mt-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h5>Admin Profile</h5>
+                    <p>Update your admin account details.</p>
+                    <a href="@Url.Action("EditProfile", "Admin")" class="btn btn-secondary">Edit Profile</a>
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <div class="col-md-4 mt-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h5>Logout</h5>
+                    <p>Sign out from the admin panel.</p>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

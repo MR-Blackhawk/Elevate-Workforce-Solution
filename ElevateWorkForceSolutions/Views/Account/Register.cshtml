@@ -1,0 +1,89 @@
+﻿@model ElevateWorkForceSolutions.Models.Register
+@{
+    ViewData["Title"] = "Register";
+}
+<link rel="stylesheet" href="~/css/Account.css" asp-append-version="true" />
+<script src="~/js/Register.js"></script>
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <h1>JobPortal</h1>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a class="active" asp-controller="home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="home" asp-action="About">About Us</a></li>
+                <li><a asp-controller="home" asp-action="Contact">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="@Url.Action("Login", "Account")" class="btn btn-outline">Login</a>
+            <a href="@Url.Action("Register", "Account")" class="btn btn-primary">Register</a>
+        </div>
+    </div>
+</header>
+
+<div class="auth-container">
+    <div class="auth-box">
+        <h2 class="text-center">Create an Account</h2>
+        <form method="post" asp-action="Register" asp-controller="Account">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" class="form-control" name="FullName" required placeholder="Enter your or company full name" asp-for="FullName">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" class="form-control" name="Email" required placeholder="Enter your email" asp-for="Email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" class="form-control" name="Password" required placeholder="Create a password" asp-for="Password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-control" name="ConfirmPassword" required placeholder="Confirm password" asp-for="ConfirmPassword">
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            <div id="passwordError"></div>
+
+            <div class="form-group">
+                <label>Select Role</label>
+                <select class="form-control" name="Role" asp-for="Role">
+                    <option value="JobSeeker">Job Seeker</option>
+                    <option value="Company">Company</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block">Register</button>
+            <p class="text-center mt-3">
+                Already have an account? <a href="@Url.Action("Login", "Account")">Login here</a>
+            </p>
+        </form>
+    </div>
+</div>
+<script>
+    function validatePassword() {
+        // Get the values of the password and confirm password fields
+        var password = document.getElementById("password").value;
+        var confirmPassword = document.getElementById("confirmPassword").value;
+
+        // Get the error message element
+        var errorMessage = document.getElementById("errorMessage");
+
+        // Check if the password and confirm password match
+        if (password !== confirmPassword) {
+            // Display the error message if passwords don't match
+            errorMessage.textContent = "Passwords do not match!";
+            return false;  // Prevent form submission
+        } else {
+            // Clear the error message if passwords match
+            errorMessage.textContent = "";
+            return true;  // Allow form submission
+        }
+    }</script>
+
+
+

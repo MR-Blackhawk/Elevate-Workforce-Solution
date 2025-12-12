@@ -1,0 +1,445 @@
+﻿/* home.css - Specific styles for the home page */
+/* This file would be placed in the wwwroot/css folder in your MVC application */
+
+ Hero Section 
+.hero {
+/*    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../images/hero-bg.jpg');*/
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 32px;
+}
+
+.search-box {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 32px;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .search-form .form-group {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .search-form input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 1rem;
+    }
+
+    .search-form button {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+
+/* Featured Categories */
+.featured-categories {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+    .featured-categories h3 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 2rem;
+    }
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.category-card {
+    background-color: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .category-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.category-icon {
+    font-size: 2.5rem;
+    color: #4a6cf7;
+    margin-bottom: 16px;
+}
+
+.category-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    color: #6c757d;
+    margin-bottom: 16px;
+}
+
+.category-link {
+    display: inline-block;
+    color: #4a6cf7;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .category-link:hover {
+        text-decoration: underline;
+    }
+
+/* Featured Jobs */
+.featured-jobs {
+    padding: 60px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+    .section-header h3 {
+        font-size: 2rem;
+        margin: 0;
+    }
+
+.view-all {
+    color: #4a6cf7;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .view-all:hover {
+        text-decoration: underline;
+    }
+
+.job-listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.job-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.job-header {
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.company-logo {
+    width: 60px;
+    height: 60px;
+    margin-right: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+}
+
+    .company-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+.job-info h4 {
+    font-size: 1.2rem;
+    margin: 0 0 8px 0;
+}
+
+.company-name {
+    font-weight: 500;
+    margin: 0 0 4px 0;
+}
+
+.job-location {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.job-type {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    display: inline-block;
+    font-weight: 500;
+}
+
+.fulltime {
+    background-color: rgba(74, 108, 247, 0.1);
+    color: #4a6cf7;
+}
+
+.parttime {
+    background-color: rgba(50, 168, 82, 0.1);
+    color: #32a852;
+}
+
+.remote {
+    background-color: rgba(138, 75, 209, 0.1);
+    color: #8a4bd1;
+}
+
+.freelance {
+    background-color: rgba(234, 122, 30, 0.1);
+    color: #ea7a1e;
+}
+
+.job-category {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    display: inline-block;
+}
+
+.job-description {
+    margin-bottom: 16px;
+    color: #6c757d;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.job-salary {
+    color: #28a745;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* CTA Section */
+.cta-section {
+    background: linear-gradient(135deg, #4a6cf7, #8a4bd1);
+    color: #fff;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.cta-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+    .cta-content h3 {
+        font-size: 2rem;
+        margin-bottom: 16px;
+    }
+
+    .cta-content p {
+        font-size: 1.2rem;
+        margin-bottom: 32px;
+        opacity: 0.9;
+    }
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 0;
+    }
+
+        .hero h2 {
+            font-size: 2.2rem;
+        }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .section-header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .job-footer {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+/* About Us Page Styling */
+.about-container {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    padding: 50px 0;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+.about-text {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.about-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+}
+
+    .about-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-card i {
+        font-size: 40px;
+        color: #ff7eb3;
+        margin-bottom: 10px;
+    }
+
+    .about-card h4 {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .about-card p {
+        font-size: 14px;
+        color: #666;
+    }
+
+/* Contact Us Page Styling */
+.contact-container {
+    background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    padding: 50px 0;
+    color: white;
+}
+
+.contact-title {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.contact-text {
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.contact-info {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+    .contact-info p {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .contact-info i {
+        margin-right: 10px;
+        color: #fbc2eb;
+    }
+
+.contact-form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.form-group label {
+    font-weight: bold;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.btn-block {
+    width: 100%;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.contact-form .btn-primary {
+    background-color: #007bff;
+    border: none;
+    margin-top: 20px;
+}
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }

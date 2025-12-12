@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Job Seeker Dashboard";
+}
+<link rel="stylesheet" href="~/css/JDashboard.css" asp-append-version="true" />
+
+
+<div class="dashboard-container">
+    <div class="container">
+        <h2 class="dashboard-title text-center">Welcome to Your Dashboard</h2>
+        <p class="text-center">Manage your job applications, view job listings, and update your profile.</p>
+
+        <div class="row">
+            <!-- View Job Listings -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h5>Job Listings</h5>
+                    <p>Browse and apply for job vacancies.</p>
+                    <a href="@Url.Action("JobLists", "Job")" class="btn btn-primary">View Jobs</a>
+                </div>
+            </div>
+
+            <!-- View Application Status -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h5>Application Status</h5>
+                    <p>Track the status of your applications.</p>
+                    <a href="@Url.Action("Applications", "Application")" class="btn btn-success">View Status</a>
+                </div>
+            </div>
+
+            <!-- Edit Profile -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <h5>Profile</h5>
+                    <p>Update your profile details.</p>
+                    <a href="@Url.Action("EditProfile", "Profile")" class="btn btn-warning">Edit Profile</a>
+                </div>
+            </div>
+
+            <!-- Logout Option -->
+            <div class="col-md-4 mt-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h5>Logout</h5>
+                    <p>Sign out from your company account securely.</p>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Company Dashboard";
+}
+<link rel="stylesheet" href="~/css/CDashboard.css" asp-append-version="true" />
+
+
+<div class="dashboard-container">
+    <div class="container">
+        <h2 class="dashboard-title text-center">Welcome to Your Company Dashboard</h2>
+        <p class="text-center">Manage job postings, view applicants, and update company profile.</p>
+
+        <div class="row">
+            <!-- Post a New Job -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h5>Post a Job</h5>
+                    <p>Create new job postings and attract applicants.</p>
+                    <a href="@Url.Action("PostJob", "Company")" class="btn btn-primary">Post Job</a>
+                </div>
+            </div>
+
+            <!-- View Posted Jobs -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h5>Manage Jobs</h5>
+                    <p>View, edit, or delete job postings.</p>
+                    <a href="@Url.Action("ManageJob", "Company")" class="btn btn-success">Manage Jobs</a>
+                </div>
+            </div>
+
+            <!-- View Applications -->
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h5>View Applicants</h5>
+                    <p>Review and manage applications for your job postings.</p>
+                    <a href="@Url.Action("Applications", "Application")" class="btn btn-warning">View Applicants</a>
+                </div>
+            </div>
+
+            <!-- Edit Company Profile -->
+            <div class="col-md-4 mt-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h5>Company Profile</h5>
+                    <p>Update your company details and branding.</p>
+                    <a href="@Url.Action("EditProfile", "Profile")" class="btn btn-info">Edit Profile</a>
+                </div>
+            </div>
+
+            <!-- Logout Option -->
+            <div class="col-md-4 mt-4">
+                <div class="dashboard-card">
+                    <div class="icon-box">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </div>
+                    <h5>Logout</h5>
+                    <p>Sign out from your company account securely.</p>
+                    <a href="@Url.Action("Logout", "Account")" class="btn btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

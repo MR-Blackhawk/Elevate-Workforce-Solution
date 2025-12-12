@@ -1,0 +1,125 @@
+﻿@model ElevateWorkForceSolutions.Models.Application
+
+
+
+<div class="container mt-4">
+    <h2>Application Details</h2>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h3>Application #@Model.Id</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Application Information</h4>
+                    <dl class="row">
+                        <dt class="col-sm-4">Application ID:</dt>
+                        <dd class="col-sm-8">@Model.Id</dd>
+
+                        <dt class="col-sm-4">Status:</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-@(Model.Status == "Pending" ? "warning" :
+                                                  Model.Status == "Accepted" ? "success" : "danger")">
+                                @Model.Status
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-4">Applied Date:</dt>
+                        <dd class="col-sm-8">@Model.AppliedDate.ToString("MMMM dd, yyyy")</dd>
+
+                        <dt class="col-sm-4">Applicant ID:</dt>
+                        <dd class="col-sm-8">@Model.UserId</dd>
+                    </dl>
+                </div>
+
+                <div class="col-md-6">
+                    <h4>Job Information</h4>
+                    <dl class="row">
+                        <dt class="col-sm-4">Job ID:</dt>
+                        <dd class="col-sm-8">@Model.JobId</dd>
+
+                        @if (Model.Job != null)
+                        {
+                            <dt class="col-sm-4">Title:</dt>
+                            <dd class="col-sm-8">@Model.Job.Title</dd>
+
+                            <dt class="col-sm-4">Company:</dt>
+                            <dd class="col-sm-8">@Model.Job.Company</dd>
+
+                            <dt class="col-sm-4">Location:</dt>
+                            <dd class="col-sm-8">@Model.Job.Location</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-secondary text-white">
+            <h3>Application Timeline</h3>
+        </div>
+        <div class="card-body">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker bg-info"></div>
+                    <div class="timeline-content">
+                        <h4>@Model.AppliedDate.ToString("MMMM dd, yyyy")</h4>
+                        <p>Application submitted</p>
+                    </div>
+                </div>
+
+                @if (Model.Status != "Pending")
+                {
+                    <div class="timeline-item">
+                        <div class="timeline-marker bg-@(Model.Status == "Accepted" ? "success" : "danger")"></div>
+                        <div class="timeline-content">
+                            <h4>@Model.AppliedDate.AddDays(5).ToString("MMMM dd, yyyy")</h4>
+                            <p>Application @Model.Status.ToLower()</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3 d-flex gap-2">
+        <a asp-controller="Application" asp-action="Index" class="btn btn-secondary">Back to Applications</a>
+        @if (Model.Status == "Pending")
+        {
+            <a asp-controller="Application" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Update Status</a>
+        }
+    </div>
+</div>
+
+<style>
+    .timeline {
+        position: relative;
+        margin: 20px 0;
+    }
+
+    .timeline-item {
+        padding-left: 40px;
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+    }
+
+    .timeline-content {
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .timeline-item:last-child .timeline-content {
+        border-bottom: none;
+    }
+</style>

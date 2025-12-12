@@ -1,0 +1,39 @@
+﻿@model IEnumerable<ElevateWorkForceSolutions.Models.Job>
+@{
+    ViewData["Title"] = "Job Listings";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center">Available Job Listings</h2>
+    <p class="text-center">Browse and apply for job vacancies.</p>
+
+    <table class="table table-bordered mt-3">
+        <thead class="thead-dark">
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Salary</th>
+                <th>Description</th>
+                <th>Posted Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var job in Model)
+            {
+                <tr>
+                    <td>@job.Title</td>
+                    <td>@job.Company</td>
+                    <td>@job.Location</td>
+                    <td>@job.Salary</td>
+                    <td>@job.Description</td>
+                    <td>@job.PostedDate</td>
+                    <td>
+                        <a asp-controller="Job" asp-action="Apply" asp-route-id="@job.Id" class="btn btn-primary">Apply</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Contact Us";
+}
+<link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+
+<div class="contact-container">
+    <div class="container">
+        <h2 class="contact-title text-center">Get in Touch</h2>
+        <p class="contact-text text-center">We'd love to hear from you! Fill out the form below or reach us via email.</p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="contact-info">
+                    <h4>Contact Information</h4>
+                    <p><i class="fas fa-envelope"></i> Email: support@elevatejobportal.com</p>
+                    <p><i class="fas fa-phone"></i> Phone: +1 234 567 890</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Address: Tinkune, Kathmandu, Nepal</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="contact-form">
+                    <h4>Send Us a Message</h4>
+                    <form method="post" asp-action="SubmitContactForm" asp-controller="Home">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" class="form-control" name="Name" required placeholder="Enter your name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" name="Email" required placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea class="form-control" name="Message" rows="4" required placeholder="Enter your message"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
